@@ -422,46 +422,32 @@ class _HomeDashboardPageState extends State<HomeDashboardPage> {
 
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  FeatureSquareButton(
-                    icon: Icons.face,
-                    label: 'Face Recognition',
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const FaceDetectionPage(),
-                        ),
+              child: Center(
+                child: FeatureSquareButton(
+                  icon: Icons.power_settings_new,
+                  label: 'Scan Biometric',
+                  onTap: () async {
+                    try {
+                      final result = await ApiService.triggerBiometric();
+
+                      print("TRIGGER RESULT: $result");
+
+                      if (result != null) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text("Perangkat siap scan 🔥")),
+                        );
+                      } else {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text("Gagal trigger perangkat 😢")),
+                        );
+                      }
+                    } catch (e) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text("Error: $e")),
                       );
-                    },
-                  ),
-                  FeatureSquareButton(
-                    icon: Icons.fingerprint,
-                    label: 'Fingerprint',
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const FingerprintDetectionPage(),
-                        ),
-                      );
-                    },
-                  ),
-                  FeatureSquareButton(
-                    icon: Icons.rss_feed,
-                    label: 'RFID',
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const RfidDetectionPage(),
-                        ),
-                      );
-                    },
-                  ),
-                ],
+                    }
+                  },
+                ),
               ),
             ),
 

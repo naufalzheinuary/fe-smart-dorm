@@ -245,4 +245,38 @@ class ApiService {
       return false;
     }
   }
+
+// ============================
+// DEVICE TRIGGER (BIOMETRIC)
+// ============================
+
+static Future<Map<String, dynamic>?> triggerBiometric() async {
+  try {
+    final headers = await _getHeaders();
+
+    final response = await http.post(
+      Uri.parse('$baseUrl/device/trigger'),
+      headers: headers,
+    );
+
+    print("STATUS: ${response.statusCode}");
+    print("BODY: ${response.body}");
+
+    // 🔥 HANDLE HTML ERROR (INI YANG KENA LU TADI)
+    if (response.body.startsWith('<!DOCTYPE')) {
+      throw Exception("Backend return HTML (route/auth error)");
+    }
+
+    final json = jsonDecode(response.body);
+
+    if (response.statusCode == 200) {
+      return json;
+    } else {
+      throw Exception(json['error'] ?? 'Trigger failed');
+    }
+  } catch (e) {
+    print('Trigger biometric error: $e');
+    return null;
+  }
+}
 }
